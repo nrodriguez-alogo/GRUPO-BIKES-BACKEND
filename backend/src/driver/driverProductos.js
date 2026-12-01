@@ -81,6 +81,7 @@ const controladorProducto = {
                     return res.status(400).json({ mensaje: 'Error al procesar la imagen', datos: error });
                 }
 
+                
                 const productoExistente = await modeloProductos.findById(req.params.id);
                 if (!productoExistente) {
                     if (req.file) fs.unlinkSync(req.file.path);
