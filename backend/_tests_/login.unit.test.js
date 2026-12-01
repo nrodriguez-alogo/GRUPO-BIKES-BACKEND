@@ -183,7 +183,7 @@ describe ('PRUEBA UNITARIA: driverLogin', ()=>{
 
         //Assert (verificar)
         expect(res.json).toHaveBeenCalledWith({
-            mensaje: 'Error al validar el token',
+            mensaje: 'Ocurrio un error al validar el token',
             datos: errorToken.message,
         });
     });
