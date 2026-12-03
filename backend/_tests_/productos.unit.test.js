@@ -90,7 +90,7 @@ describe ('PRUEBA UNITARIA: driverProductos', ()=>{
 
 //Prueba 3 de leerProductos por ID
 
-test('leerProductos debe responder mensaje: "Productos encontrados correctamente"', async () => {
+test('leerProductoId debe responder mensaje: "Productos encontrados correctamente"', async () => {
     // Arrange (preparar)
     const productoFalso = { _id: '1', marca: 'Yamaha', modelo: 2025, precio: 8000000 };
     modeloProductos.findById.mockResolvedValue(productoFalso);
@@ -382,5 +382,84 @@ test('crearProducto debe responder 400 y responder: "Ocurrió un error al cargar
         });
     
     });
+
+    //Prueba 13 actualizarProducto falla la carga de la imagen
+
+    test('actualizarProducto debe responder 400 y "Error al procesar la imagen" si falla la carga de la imagen', async()=>{
+    //Arrange (preparar)
+    const errorImagen = new Error('Archivo demasiado grande');
+    mockUploadSingleImage.mockImplementationOnce((req, res, callback)=>{
+        callback(errorImagen);
+    });
+    const req = { params: { id: '1' }, body: { marca: 'Ducati' } };
+    const res = {
+        status: jest.fn().mockReturnThis(),
+        json: jest.fn(),
+    };
+    const respondido = new Promise((resolve) => {
+        res.json.mockImplementation(() => resolve());
+    });
+
+    //Act (actuar)
+    await driverProductos.actualizarProducto(req, res);
+    await respondido;
+
+    //Assert (verificar)
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({
+        mensaje: 'Error al procesar la imagen',
+        datos: errorImagen,
+    });
+    expect(modeloProductos.findById).not.toHaveBeenCalled();
+});
+
+//Prueba 14 actualizarProducto no existe
+
+test('actualizarProducto debe responder 404 y "Producto no encontrado" si el producto no existe', async()=>{
+    //Arrange (preparar)
+    modeloProductos.findById.mockResolvedValue(null);
+    const req = { params: { id: '999' }, body: { marca: 'Ducati' } };
+    const res = {
+        status: jest.fn().mockReturnThis(),
+        json: jest.fn(),
+    };
+    const respondido = new Promise((resolve) => {
+        res.json.mockImplementation(() => resolve());
+    });
+
+    //Act (actuar)
+    await driverProductos.actualizarProducto(req, res);
+    await respondido;
+
+    //Assert (verificar)
+    expect(modeloProductos.findById).toHaveBeenCalledWith('999');
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({
+        mensaje: 'Producto no encontrado',
+    });
+    expect(modeloProductos.findByIdAndUpdate).not.toHaveBeenCalled();
+});
+
+//Prueba 15 borrarProducto no existe
+
+test('borrarProducto debe responder 404 y "Producto no encontrado para eliminar." si el producto no existe', async()=>{
+    //Arrange (preparar)
+    modeloProductos.findByIdAndDelete.mockResolvedValue(null);
+    const req = { params: { id: '999' } };
+    const res = {
+        status: jest.fn().mockReturnThis(),
+        json: jest.fn(),
+    };
+
+    //Act (actuar)
+    await driverProductos.borrarProducto(req, res);
+
+    //Assert (verificar)
+    expect(modeloProductos.findByIdAndDelete).toHaveBeenCalledWith('999');
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({
+        mensaje: 'Producto no encontrado para eliminar.',
+    });
+});
 
 });
