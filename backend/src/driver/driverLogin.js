@@ -1,14 +1,12 @@
 import modeloUsuarios from "../modelos/modeloUsuarios.js";
 import { generarToken, verificarToken } from "../ayudas/funciones.js";
 import bcrypt from "bcrypt";
-import fs from "fs";
 
 const controladorLogin = {
     login: async(req, res)=>{
         try {
 const{username, contrasena}=req.body;
 const encontrarUsuario = await modeloUsuarios.findOne({correo:username});
-
 
 const validacionContrasena = await bcrypt.compare(contrasena, encontrarUsuario.contrasena);
 if (validacionContrasena){
