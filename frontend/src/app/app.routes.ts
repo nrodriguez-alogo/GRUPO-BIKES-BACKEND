@@ -8,7 +8,7 @@ import { Administrador } from './componentes/administrador/administrador';
 import { authGuard } from './guards/auth-guard';
 import { Recover } from './componentes/recover/recover';
 import { PageNotFound } from './componentes/page-not-found/page-not-found';
-import { ComponenteProductos } from './componentes/componente-productos/componente-productos';
+import { ComponenteProductos } from './componentes/componenteProductos/componenteProductos';
 
 
 
