@@ -5,10 +5,10 @@ import { Productos } from '../../interfaces/productos';
 
 
 @Component({
-  selector: 'app-componente-productos',
+  selector: 'app-componenteProductos',
   imports: [],
-  templateUrl: './componente-productos.html',
-  styleUrl: './componente-productos.css',
+  templateUrl: './componenteProductos.html',
+  styleUrl: './componenteProductos.css',
 })
 export class ComponenteProductos implements OnInit {
   private router = inject(Router);
