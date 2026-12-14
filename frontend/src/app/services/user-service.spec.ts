@@ -4,7 +4,6 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { UserService } from './user-service';
 import { ServerResponse } from '../interfaces/user'; 
 
-provideHttpClient
 
 describe('UserService', () => {
     let service: UserService;
@@ -26,11 +25,13 @@ afterEach(() => {
     httpMock.verify();
 });
 
+// Prueba 1: smoke test
 it('should be created', () => {
     expect(service).toBeTruthy();
  });
 
- // Prueba registrar usuario
+// Prueba 2: registrar usuario (POST con FormData)
+    // Arrange (preparar)
 it('debería registrar un usuario enviando formData por el método POST', () => {
     const formData = new FormData();
     formData.append('nombre', 'Diego');

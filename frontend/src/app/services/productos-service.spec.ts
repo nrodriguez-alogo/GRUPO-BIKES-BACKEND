@@ -29,7 +29,7 @@ describe('ProductosService', () => {
     expect(service).toBeTruthy();
   });
 
-  //Prueba 2 smoke test
+//Prueba 2 obtener productos (GET)
 
   //Arrange (preparar)
   it('debería obtener todos los productos y extraer la respuesta.data (GET)',()=>{
